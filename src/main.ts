@@ -12,6 +12,18 @@ k.loadSprite(
   "./assets/background/background_layer_2.png",
 );
 
+k.loadSprite("shop", "./assets/shop_anim.jpg", {
+  sliceX: 6,
+  sliceY: 1,
+  anims: {
+    default: {
+      from: 0,
+      to: 5,
+      loop: true,
+    },
+  },
+});
+
 async function arena(k: KaboomCtx) {
   k.add([k.sprite("background-layer-1"), k.pos(0, 0), k.scale(4), k.fixed()]);
   k.add([k.sprite("background-layer-2"), k.pos(0, 0), k.scale(4), k.fixed()]);
