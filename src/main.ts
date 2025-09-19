@@ -12,7 +12,7 @@ k.loadSprite(
   "./assets/background/background_layer_2.png",
 );
 
-k.loadSprite("shop", "./assets/shop_anim.jpg", {
+k.loadSprite("shop", "./assets/shop_anim.png", {
   sliceX: 6,
   sliceY: 1,
   anims: {
@@ -23,6 +23,8 @@ k.loadSprite("shop", "./assets/shop_anim.jpg", {
     },
   },
 });
+
+k.loadSprite("fence-1", "./assets/fence_1.png");
 
 async function arena(k: KaboomCtx) {
   k.add([k.sprite("background-layer-1"), k.pos(0, 0), k.scale(4), k.fixed()]);
@@ -36,11 +38,35 @@ async function arena(k: KaboomCtx) {
   let layer;
   for (layer of layers) {
     if (
-      layer.name === "DecorationSpawnPoints" &&
+      layer.name === "decorationSpawnPoints" &&
       layer.type === "objectgroup"
     ) {
+      for (const object of layer.objects) {
+        switch (object.name) {
+          case "Shop":
+            map.add([
+              k.sprite("shop", { anim: "default" }),
+              k.pos(object.x, object.y),
+              k.area(),
+              k.anchor("center"),
+            ]);
+            break;
+          case "fence-1":
+            map.add([
+              k.sprite("fence-1"),
+              k.pos(object.x, object.y),
+              k.area(),
+              k.anchor("center"),
+            ]);
+            break;
+          default:
+        }
+      }
     }
   }
+
+  k.camPos(k.center().x - 450, k.center().y - 160);
+  k.camScale(4, 4);
 }
 
 k.scene("arena", () => arena(k));
